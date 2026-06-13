@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JERSEY WORLD | Premium Football Streetwear & Mystery Drops</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Shop premium streetwear-inspired football jerseys and exclusive mystery boxes. Browse our curated collection and buy directly on Telegram. Fast shipping worldwide.">
+  <meta name="keywords" content="football jerseys, retro jerseys, soccer shirts, mystery box, streetwear jerseys, jersey world">
+  <meta name="author" content="Jersey World">
+  
+  <!-- Fonts: Outfit (Streetwear headings) & Inter (Body content) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Application Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Premium Header -->
+  <header class="main-header">
+    <div class="header-container">
+      <a href="#/" class="logo" id="header-logo">
+        <span>JERSEY</span>WORLD
+      </a>
+      
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav">
+        <ul>
+          <li><a href="#/" class="nav-link" id="nav-home">Home</a></li>
+          <li><a href="#/shop" class="nav-link" id="nav-shop">Shop</a></li>
+          <li><a href="#/shop?category=mystery" class="nav-link" id="nav-mystery">Mystery Drops</a></li>
+        </ul>
+      </nav>
+      
+      <!-- Utility Icons (Socials & Mobile Menu Toggle) -->
+      <div class="header-utilities">
+        <!-- Language Selector Dropdown -->
+        <div class="lang-selector" id="lang-selector">
+          <button class="lang-btn" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" title="Change Language / Сменить язык / Tilni tanlash">
+            <i class="fas fa-globe"></i>
+            <span class="lang-current">EN</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <ul class="lang-dropdown" id="lang-dropdown" role="listbox">
+            <li data-lang="en" class="lang-option active" role="option">EN</li>
+            <li data-lang="ru" class="lang-option" role="option">RU</li>
+            <li data-lang="uz" class="lang-option" role="option">UZ</li>
+          </ul>
+        </div>
+
+        <a href="https://t.me/jerseyworld2" target="_blank" rel="noopener noreferrer" class="utility-icon" id="header-telegram" title="Join Telegram Channel">
+          <i class="fab fa-telegram-plane"></i>
+        </a>
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Navigation Menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Overlay Navigation Menu -->
+  <div class="mobile-nav-overlay" id="mobile-nav-overlay">
+    <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close Menu">
+      <i class="fas fa-times"></i>
+    </button>
+    <nav class="mobile-nav">
+      <ul>
+        <li><a href="#/" class="mobile-nav-link" id="mobile-nav-home">HOME</a></li>
+        <li><a href="#/shop" class="mobile-nav-link" id="mobile-nav-shop">SHOP ALL</a></li>
+        <li><a href="#/shop?category=jersey" class="mobile-nav-link" id="mobile-nav-jerseys">JERSEYS</a></li>
+        <li><a href="#/shop?category=mystery" class="mobile-nav-link" id="mobile-nav-mystery">MYSTERY DROPS</a></li>
+        <li>
+          <a href="https://t.me/jerseyworld2" target="_blank" rel="noopener noreferrer" class="mobile-nav-telegram-btn" id="mobile-nav-telegram">
+            <i class="fab fa-telegram-plane"></i> JOIN OUR TELEGRAM
+          </a>
+        </li>
+      </ul>
+    </nav>
+    
+    <!-- Mobile Language Selector -->
+    <div class="mobile-lang-wrap">
+      <span class="mobile-lang-title">Language / Язык / Til</span>
+      <div class="mobile-lang-options">
+        <button class="mobile-lang-option active" data-lang="en">EN</button>
+        <button class="mobile-lang-option" data-lang="ru">RU</button>
+        <button class="mobile-lang-option" data-lang="uz">UZ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Content Container (SPA app rendering) -->
+  <main id="app" class="fade-in">
+    <!-- View content loaded via app.js -->
+    <div class="view-loader">
+      <div class="spinner"></div>
+    </div>
+  </main>
+
+  <!-- Premium Dark Footer -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-info">
+        <a href="#/" class="footer-logo" id="footer-logo">
+          <span>JERSEY</span>WORLD
+        </a>
+        <p class="footer-tagline" id="footer-tagline">Premium streetwear-inspired football kits & vintage mystery drops. Tailored for style, worn on the streets.</p>
+        <div class="footer-socials">
+          <a href="https://t.me/jerseyworld2" target="_blank" rel="noopener noreferrer" class="social-link" id="footer-telegram" aria-label="Telegram">
+            <i class="fab fa-telegram-plane"></i>
+          </a>
+          <a href="#" class="social-link" id="footer-instagram" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div class="footer-links-col">
+        <h3 id="footer-shop-title">Shop</h3>
+        <ul>
+          <li><a href="#/shop?category=jersey" id="footer-link-jerseys">Football Jerseys</a></li>
+          <li><a href="#/shop?category=mystery" id="footer-link-mystery">Mystery Boxes</a></li>
+          <li><a href="#/shop" id="footer-link-all">All Products</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h3 id="footer-support-title">Support</h3>
+        <ul>
+          <li><a href="https://t.me/jerseyworld2" target="_blank" rel="noopener noreferrer" id="footer-link-telegram">Order on Telegram</a></li>
+          <li><a href="#/" id="footer-link-faqs">FAQs</a></li>
+          <li><a href="#/" id="footer-link-terms">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p id="footer-copyright">&copy; 2026 Jersey World. Built for football enthusiasts. Dynamic content driven by products.json.</p>
+    </div>
+  </footer>
+
+  <!-- Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>
