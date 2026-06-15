@@ -11,6 +11,7 @@
   
   --accent-white: #ffffff;
   --accent-dark: #000000;
+  --accent-hover: #e4e4e7;
   
   /* Brand Glow Accents */
   --glow-mystery: #9333ea;
@@ -159,6 +160,12 @@ main {
   z-index: 100;
   display: flex;
   align-items: center;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.main-header.scrolled {
+  background-color: rgba(8, 8, 9, 0.95);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 
 .header-container {
@@ -1543,5 +1550,305 @@ main {
     width: 34px;
     height: 34px;
     font-size: 1.1rem;
+  }
+}
+
+/* ==========================================================================
+   SKIP LINK, SCROLL-TO-TOP, MODAL
+   ========================================================================== */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 300;
+  background: var(--accent-white);
+  color: var(--accent-dark);
+  padding: 10px 20px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+.scroll-top-btn {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 90;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--accent-white);
+  color: var(--accent-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  transition: var(--transition-smooth);
+}
+.scroll-top-btn:hover {
+  transform: translateY(-3px);
+  background-color: var(--accent-hover);
+}
+.scroll-top-btn[hidden] {
+  display: none;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-smooth);
+}
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-panel {
+  position: relative;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 40px 32px 32px;
+  max-width: 480px;
+  width: 100%;
+  transform: translateY(20px);
+  transition: var(--transition-smooth);
+}
+.modal-overlay.active .modal-panel {
+  transform: translateY(0);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  transition: var(--transition-fast);
+}
+.modal-close:hover {
+  color: var(--accent-white);
+  background-color: var(--bg-tertiary);
+}
+
+.modal-title {
+  font-family: var(--font-headings);
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+.size-guide-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+.size-guide-header {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+.size-guide-size {
+  font-weight: 700;
+  color: var(--accent-white);
+}
+.size-guide-note {
+  margin-top: 20px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   INFO PAGES (FAQ, TERMS, 404)
+   ========================================================================== */
+.info-page {
+  padding: 60px 0 100px;
+  max-width: 760px;
+}
+
+.info-page-header {
+  margin-bottom: 48px;
+}
+.info-page-header h1 {
+  font-family: var(--font-headings);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+.info-page-header p {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+}
+.info-page-meta {
+  font-size: 0.85rem !important;
+  color: var(--text-muted) !important;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+
+.faq-item {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.faq-item summary {
+  padding: 20px 24px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--transition-fast);
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item summary::after {
+  content: '+';
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+}
+.faq-item[open] summary::after {
+  content: '−';
+}
+.faq-item summary:hover {
+  color: var(--accent-white);
+}
+.faq-item p {
+  padding: 0 24px 20px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.info-page-cta {
+  text-align: center;
+  padding: 40px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+.info-page-cta p {
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.terms-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.terms-section h2 {
+  font-family: var(--font-headings);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 10px;
+}
+.terms-section p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.not-found-page {
+  text-align: center;
+  padding: 100px 20px;
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.not-found-code {
+  font-family: var(--font-headings);
+  font-size: clamp(5rem, 15vw, 8rem);
+  font-weight: 900;
+  color: var(--bg-tertiary);
+  line-height: 1;
+  margin-bottom: 16px;
+  letter-spacing: -0.05em;
+}
+.not-found-page h1 {
+  font-family: var(--font-headings);
+  font-size: 2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.not-found-page p {
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+  max-width: 400px;
+}
+
+.related-section {
+  margin-top: 80px;
+  padding-top: 60px;
+  border-top: 1px solid var(--border-color);
+}
+.related-title {
+  font-family: var(--font-headings);
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .ticker {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }

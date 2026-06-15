@@ -9,6 +9,16 @@
   <meta name="description" content="Shop premium streetwear-inspired football jerseys and exclusive mystery boxes. Browse our curated collection and buy directly on Telegram. Fast shipping worldwide.">
   <meta name="keywords" content="football jerseys, retro jerseys, soccer shirts, mystery box, streetwear jerseys, jersey world">
   <meta name="author" content="Jersey World">
+  <meta name="theme-color" content="#080809">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JERSEY WORLD | Premium Football Streetwear & Mystery Drops">
+  <meta property="og:description" content="Shop premium streetwear-inspired football jerseys and exclusive mystery boxes. Order directly on Telegram.">
+  <meta property="og:image" content="images/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   
   <!-- Fonts: Outfit (Streetwear headings) & Inter (Body content) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,6 +32,8 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <a href="#app" class="skip-link">Skip to content</a>
 
   <!-- Premium Header -->
   <header class="main-header">
@@ -136,8 +148,8 @@
         <h3 id="footer-support-title">Support</h3>
         <ul>
           <li><a href="https://t.me/jerseyworld2" target="_blank" rel="noopener noreferrer" id="footer-link-telegram">Order on Telegram</a></li>
-          <li><a href="#/" id="footer-link-faqs">FAQs</a></li>
-          <li><a href="#/" id="footer-link-terms">Terms of Service</a></li>
+          <li><a href="#/faq" id="footer-link-faqs">FAQs</a></li>
+          <li><a href="#/terms" id="footer-link-terms">Terms of Service</a></li>
         </ul>
       </div>
     </div>
@@ -146,6 +158,23 @@
       <p id="footer-copyright">&copy; 2026 Jersey World. Built for football enthusiasts. Dynamic content driven by products.json.</p>
     </div>
   </footer>
+
+  <!-- Size Guide Modal -->
+  <div class="modal-overlay" id="size-guide-modal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-labelledby="size-guide-title" aria-modal="true">
+      <button class="modal-close" id="size-guide-close" aria-label="Close size guide">
+        <i class="fas fa-times"></i>
+      </button>
+      <h2 class="modal-title" id="size-guide-title">Size Guide</h2>
+      <div class="size-guide-table" id="size-guide-content"></div>
+      <p class="size-guide-note" id="size-guide-note"></p>
+    </div>
+  </div>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-top-btn" id="scroll-top-btn" aria-label="Scroll to top" hidden>
+    <i class="fas fa-arrow-up"></i>
+  </button>
 
   <!-- Application Script -->
   <script src="app.js"></script>

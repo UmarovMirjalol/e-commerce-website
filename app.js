@@ -7,6 +7,7 @@
 let globalProducts = [];
 let selectedSize = 'M'; // Default selected size
 let currentLang = localStorage.getItem('jw_language') || 'en';
+let lastRoutePath = '';
 
 // Translation Dictionary
 const TRANSLATIONS = {
@@ -83,6 +84,51 @@ const TRANSLATIONS = {
     faqs: "FAQs",
     terms: "Terms of Service",
     copyright: "© 2026 Jersey World. Built for football enthusiasts. Dynamic content driven by products.json.",
+
+    // FAQ Page
+    faq_title: "Frequently Asked Questions",
+    faq_subtitle: "Everything you need to know before ordering",
+    faq_q1: "How do I place an order?",
+    faq_a1: "Browse our catalogue, pick your size on the product page, and tap \"Buy on Telegram.\" A pre-filled message opens in Telegram — our team confirms availability, sizing, and shipping within minutes.",
+    faq_q2: "What sizes are available?",
+    faq_a2: "All jerseys come in S through XXL. Check the size guide on any product page. For a looser streetwear fit, we recommend sizing up.",
+    faq_q3: "How long does shipping take?",
+    faq_a3: "Orders ship within 2–4 business days. International delivery typically takes 7–14 days depending on your location. Full tracking is provided.",
+    faq_q4: "What is a Mystery Box?",
+    faq_a4: "Mystery boxes contain 2 curated premium jerseys from top European clubs. Styles are a surprise — guaranteed high-quality embroidery and authentic detailing every time.",
+    faq_q5: "Can I return or exchange?",
+    faq_a5: "Due to the limited nature of our drops, all sales are final. If your item arrives damaged or incorrect, contact us on Telegram within 48 hours and we'll make it right.",
+    faq_cta: "Still have questions?",
+    faq_cta_btn: "Message us on Telegram",
+
+    // Terms Page
+    terms_title: "Terms of Service",
+    terms_updated: "Last updated: June 2026",
+    terms_s1_title: "1. Orders & Payment",
+    terms_s1_body: "All orders are placed and confirmed through our Telegram channel. Payment methods and pricing are discussed directly with our team at the time of order.",
+    terms_s2_title: "2. Product Descriptions",
+    terms_s2_body: "We strive for accuracy in all product listings. Minor variations in embroidery, sponsor placement, or fabric texture may occur between batches.",
+    terms_s3_title: "3. Shipping",
+    terms_s3_body: "We ship worldwide. Delivery times vary by destination. Jersey World is not responsible for customs duties or import taxes charged by your country.",
+    terms_s4_title: "4. Returns",
+    terms_s4_body: "All sales are final unless the item arrives damaged or incorrect. Contact us on Telegram within 48 hours of delivery with photos for resolution.",
+    terms_s5_title: "5. Intellectual Property",
+    terms_s5_body: "Club names and logos referenced on this site belong to their respective owners. Jersey World sells inspired replica kits for personal use and streetwear styling.",
+
+    // 404
+    not_found_title: "Page Not Found",
+    not_found_desc: "This drop doesn't exist. Head back to the collection and find your next kit.",
+    not_found_btn: "Back to Shop",
+
+    // Related Products
+    related_products: "You May Also Like",
+
+    // Size Guide Modal
+    size_guide_title: "Size Guide",
+    size_guide_note: "All jerseys are standard slim athletic fit. For a loose streetwear vibe, order one size up.",
+    size_col_size: "Size",
+    size_col_chest: "Chest",
+    size_col_length: "Length",
   },
   ru: {
     // Navigation
@@ -156,7 +202,46 @@ const TRANSLATIONS = {
     order_on_telegram: "Заказать в Telegram",
     faqs: "Частые вопросы (FAQ)",
     terms: "Условия использования",
-    copyright: "© 2026 Jersey World."
+    copyright: "© 2026 Jersey World.",
+
+    faq_title: "Частые вопросы",
+    faq_subtitle: "Всё, что нужно знать перед заказом",
+    faq_q1: "Как оформить заказ?",
+    faq_a1: "Выберите модель, укажите размер и нажмите «Купить через Telegram». Откроется готовое сообщение — менеджер подтвердит наличие и доставку в течение нескольких минут.",
+    faq_q2: "Какие размеры доступны?",
+    faq_a2: "Все джерси доступны от S до XXL. Смотрите гид по размерам на странице товара. Для свободного кроя рекомендуем брать на размер больше.",
+    faq_q3: "Сколько идёт доставка?",
+    faq_a3: "Отправка в течение 2–4 рабочих дней. Международная доставка обычно занимает 7–14 дней. Предоставляем полный трекинг.",
+    faq_q4: "Что такое Mystery Box?",
+    faq_a4: "Внутри — 2 кураторские премиальные джерси топовых европейских клубов. Стили — сюрприз, но качество вышивки и деталей гарантировано.",
+    faq_q5: "Можно ли вернуть или обменять?",
+    faq_a5: "Из-за лимитированного характера дропов возврат невозможен. Если товар пришёл повреждённым — напишите в Telegram в течение 48 часов.",
+    faq_cta: "Остались вопросы?",
+    faq_cta_btn: "Написать в Telegram",
+
+    terms_title: "Условия использования",
+    terms_updated: "Обновлено: июнь 2026",
+    terms_s1_title: "1. Заказы и оплата",
+    terms_s1_body: "Все заказы оформляются через Telegram. Способы оплаты и цены обсуждаются с менеджером при оформлении.",
+    terms_s2_title: "2. Описание товаров",
+    terms_s2_body: "Мы стремимся к точности в описаниях. Незначительные отличия в вышивке или ткани возможны между партиями.",
+    terms_s3_title: "3. Доставка",
+    terms_s3_body: "Доставляем по всему миру. Сроки зависят от страны. Таможенные пошлины оплачивает покупатель.",
+    terms_s4_title: "4. Возврат",
+    terms_s4_body: "Возврат невозможен, кроме случаев повреждения или ошибки. Свяжитесь с нами в Telegram в течение 48 часов с фото.",
+    terms_s5_title: "5. Интеллектуальная собственность",
+    terms_s5_body: "Названия и логотипы клубов принадлежат их владельцам. Jersey World продаёт вдохновлённые реплики для личного использования.",
+
+    not_found_title: "Страница не найдена",
+    not_found_desc: "Этот дроп не существует. Вернитесь в каталог и найдите свою следующую джерси.",
+    not_found_btn: "В каталог",
+
+    related_products: "Вам также понравится",
+    size_guide_title: "Гид по размерам",
+    size_guide_note: "У всех джерси классическая посадка. Для оверсайз рекомендуем брать на один размер больше.",
+    size_col_size: "Размер",
+    size_col_chest: "Грудь",
+    size_col_length: "Длина",
   },
   uz: {
     // Navigation
@@ -230,12 +315,76 @@ const TRANSLATIONS = {
     order_on_telegram: "Telegram'da buyurtma berish",
     faqs: "Ko'p beriladigan savollar (FAQ)",
     terms: "Foydalanish shartlari",
-    copyright: "© 2026 Jersey World."
+    copyright: "© 2026 Jersey World.",
+
+    faq_title: "Ko'p beriladigan savollar",
+    faq_subtitle: "Buyurtma berishdan oldin bilishingiz kerak bo'lgan hamma narsa",
+    faq_q1: "Qanday buyurtma beraman?",
+    faq_a1: "Katalogdan model tanlang, o'lchamni belgilang va «Telegram orqali sotib olish» tugmasini bosing. Tayyor xabar ochiladi — menejer bir necha daqiqada tasdiqlaydi.",
+    faq_q2: "Qanday o'lchamlar mavjud?",
+    faq_a2: "Barcha jersilar S dan XXL gacha. Mahsulot sahifasidagi o'lchamlar gidini ko'ring. Kattaroq uslub uchun bir o'lcham kattasini tanlang.",
+    faq_q3: "Yetkazib berish qancha vaqt oladi?",
+    faq_a3: "2–4 ish kuni ichida jo'natiladi. Xalqaro yetkazish odatda 7–14 kun. To'liq kuzatuv kodi beriladi.",
+    faq_q4: "Mystery Box nima?",
+    faq_a4: "Ichida Yevropa top-klublarining 2 ta premium jersisi. Uslublar syurpriz — lekin kashta sifati kafolatlangan.",
+    faq_q5: "Qaytarish yoki almashtirish mumkinmi?",
+    faq_a5: "Limitlangan droplar tufayli qaytarish mumkin emas. Agar mahsulot shikastlangan bo'lsa — 48 soat ichida Telegram'da yozing.",
+    faq_cta: "Savollaringiz bormi?",
+    faq_cta_btn: "Telegram'da yozing",
+
+    terms_title: "Foydalanish shartlari",
+    terms_updated: "Yangilangan: 2026-yil iyun",
+    terms_s1_title: "1. Buyurtmalar va to'lov",
+    terms_s1_body: "Barcha buyurtmalar Telegram orqali rasmiylashtiriladi. To'lov usullari va narxlar buyurtma vaqtida menejer bilan kelishiladi.",
+    terms_s2_title: "2. Mahsulot tavsifi",
+    terms_s2_body: "Tavsiflarda aniqlikka intilamiz. Partiyalar o'rtasida kichik farqlar bo'lishi mumkin.",
+    terms_s3_title: "3. Yetkazib berish",
+    terms_s3_body: "Butun dunyo bo'ylab yetkazamiz. Muddatlar mamlakatga bog'liq. Bojxona to'lovlarini xaridor to'laydi.",
+    terms_s4_title: "4. Qaytarish",
+    terms_s4_body: "Shikastlangan yoki noto'g'ri mahsuloldan tashqari qaytarish mumkin emas. 48 soat ichida Telegram'da foto bilan murojaat qiling.",
+    terms_s5_title: "5. Intellektual mulk",
+    terms_s5_body: "Klub nomlari va logotiplari ularning egalariga tegishli. Jersey World shaxsiy foydalanish uchun ilhomlangan replikalarni sotadi.",
+
+    not_found_title: "Sahifa topilmadi",
+    not_found_desc: "Bu drop mavjud emas. Katalogga qayting va keyingi jersingizni toping.",
+    not_found_btn: "Katalogga",
+
+    related_products: "Sizga yoqishi mumkin",
+    size_guide_title: "O'lchamlar gidi",
+    size_guide_note: "Barcha jersilar klassik bichimga ega. Oversize uchun bir o'lcham kattasini tanlang.",
+    size_col_size: "O'lcham",
+    size_col_chest: "Ko'krak",
+    size_col_length: "Uzunlik",
   }
 };
 
 // Helper: Translation lookup
 const t = (key) => TRANSLATIONS[currentLang][key] || TRANSLATIONS['en'][key] || key;
+
+// Size guide data per language
+const SIZE_GUIDE_ROWS = {
+  en: [
+    { size: 'S', chest: '36–38 in', length: '27 in' },
+    { size: 'M', chest: '38–40 in', length: '28 in' },
+    { size: 'L', chest: '40–42 in', length: '29 in' },
+    { size: 'XL', chest: '42–44 in', length: '30 in' },
+    { size: 'XXL', chest: '44–46 in', length: '31 in' },
+  ],
+  ru: [
+    { size: 'S', chest: '91–96 см', length: '68 см' },
+    { size: 'M', chest: '96–101 см', length: '71 см' },
+    { size: 'L', chest: '101–106 см', length: '74 см' },
+    { size: 'XL', chest: '106–111 см', length: '76 см' },
+    { size: 'XXL', chest: '111–116 см', length: '79 см' },
+  ],
+  uz: [
+    { size: 'S', chest: '91–96 sm', length: '68 sm' },
+    { size: 'M', chest: '96–101 sm', length: '71 sm' },
+    { size: 'L', chest: '101–106 sm', length: '74 sm' },
+    { size: 'XL', chest: '106–111 sm', length: '76 sm' },
+    { size: 'XXL', chest: '111–116 sm', length: '79 sm' },
+  ],
+};
 
 // Helper: Get localized property for products
 function getProductProp(product, prop) {
@@ -438,6 +587,9 @@ document.addEventListener('DOMContentLoaded', () => {
 async function initApp() {
   setupMobileNav();
   setupLanguageSelector();
+  setupScrollToTop();
+  setupHeaderScroll();
+  setupSizeGuideModal();
   translateStaticUI();
   
   try {
@@ -518,15 +670,17 @@ async function initApp() {
     }
     
     // Initial Route matching
+    lastRoutePath = (window.location.hash || '#/').split('?')[0];
     handleRoute();
     
     // Listen for route changes
     window.addEventListener('hashchange', () => {
-      // Close mobile navigation drawer if open
       closeMobileMenu();
-      // Scroll to top
-      window.scrollTo(0, 0);
-      // Run router
+      const path = (window.location.hash || '#/').split('?')[0];
+      if (path !== lastRoutePath) {
+        window.scrollTo(0, 0);
+        lastRoutePath = path;
+      }
       handleRoute();
     });
     
@@ -603,10 +757,15 @@ function handleRoute() {
   } else if (path.startsWith('#/product/')) {
     const productId = parseInt(path.replace('#/product/', ''), 10);
     renderProductDetail(appContainer, globalProducts, productId);
+  } else if (path === '#/faq') {
+    renderFAQ(appContainer);
+  } else if (path === '#/terms') {
+    renderTerms(appContainer);
   } else {
-    // Catch all - redirect to Home
-    window.location.hash = '#/';
+    render404(appContainer);
   }
+
+  updateJsonLd(path, queryParams);
 }
 
 /**
@@ -902,7 +1061,11 @@ function renderShop(container, products, initialCategory = 'all') {
 
       // Update state and refresh grid
       currentCategory = pill.dataset.category;
-      updateGrid();
+      if (currentCategory === 'all') {
+        window.location.hash = '#/shop';
+      } else {
+        window.location.hash = `#/shop?category=${currentCategory}`;
+      }
     });
   }
 
@@ -922,7 +1085,7 @@ function renderShop(container, products, initialCategory = 'all') {
         if (allBtn) allBtn.classList.add('active');
       }
 
-      updateGrid();
+      window.location.hash = '#/shop';
     });
   }
 
@@ -937,8 +1100,7 @@ function renderProductDetail(container, products, id) {
   const product = products.find(p => p.id === id);
   
   if (!product) {
-    // Product not found - route back to shop
-    window.location.hash = '#/shop';
+    render404(container);
     return;
   }
 
@@ -949,6 +1111,10 @@ function renderProductDetail(container, products, id) {
   const translatedCategory = product.category === 'mystery' 
     ? (currentLang === 'ru' ? 'Mystery коллекция' : (currentLang === 'uz' ? 'Sirli to\'plam' : 'Mystery Collection')) 
     : (currentLang === 'ru' ? 'Джерси' : (currentLang === 'uz' ? 'Jersi' : 'Jersey'));
+
+  const related = products
+    .filter(p => p.id !== id && p.category === product.category)
+    .slice(0, 3);
 
   container.innerHTML = `
     <div class="product-details-view container fade-in">
@@ -999,6 +1165,15 @@ function renderProductDetail(container, products, id) {
           </div>
         </div>
       </div>
+
+      ${related.length > 0 ? `
+        <section class="related-section">
+          <h2 class="related-title">${t('related_products')}</h2>
+          <div class="products-grid">
+            ${related.map(p => generateProductCardHtml(p)).join('')}
+          </div>
+        </section>
+      ` : ''}
     </div>
   `;
 
@@ -1040,7 +1215,7 @@ function renderProductDetail(container, products, id) {
   if (sizeGuideBtn) {
     sizeGuideBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      alert(t('size_guide_alert'));
+      openSizeGuideModal();
     });
   }
 }
@@ -1090,4 +1265,213 @@ function generateProductCardHtml(product) {
 function parsePrice(priceStr) {
   const clean = priceStr.replace(/[^0-9.]/g, '');
   return parseFloat(clean) || 0;
+}
+
+/**
+ * Scroll-to-top button
+ */
+function setupScrollToTop() {
+  const btn = document.getElementById('scroll-top-btn');
+  if (!btn) return;
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {
+      btn.hidden = false;
+    } else {
+      btn.hidden = true;
+    }
+  }, { passive: true });
+
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+/**
+ * Header shrink on scroll
+ */
+function setupHeaderScroll() {
+  const header = document.querySelector('.main-header');
+  if (!header) return;
+
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+}
+
+/**
+ * Size guide modal
+ */
+function setupSizeGuideModal() {
+  const modal = document.getElementById('size-guide-modal');
+  const closeBtn = document.getElementById('size-guide-close');
+  if (!modal || !closeBtn) return;
+
+  closeBtn.addEventListener('click', closeSizeGuideModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeSizeGuideModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) {
+      closeSizeGuideModal();
+    }
+  });
+}
+
+function openSizeGuideModal() {
+  const modal = document.getElementById('size-guide-modal');
+  const title = document.getElementById('size-guide-title');
+  const content = document.getElementById('size-guide-content');
+  const note = document.getElementById('size-guide-note');
+  if (!modal || !content) return;
+
+  const rows = SIZE_GUIDE_ROWS[currentLang] || SIZE_GUIDE_ROWS.en;
+  if (title) title.textContent = t('size_guide_title');
+  if (note) note.textContent = t('size_guide_note');
+
+  content.innerHTML = `
+    <div class="size-guide-row size-guide-header">
+      <span>${t('size_col_size')}</span>
+      <span>${t('size_col_chest')}</span>
+      <span>${t('size_col_length')}</span>
+    </div>
+    ${rows.map(row => `
+      <div class="size-guide-row">
+        <span class="size-guide-size">${row.size}</span>
+        <span>${row.chest}</span>
+        <span>${row.length}</span>
+      </div>
+    `).join('')}
+  `;
+
+  modal.classList.add('active');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('size-guide-close')?.focus();
+}
+
+function closeSizeGuideModal() {
+  const modal = document.getElementById('size-guide-modal');
+  if (!modal) return;
+  modal.classList.remove('active');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+/**
+ * FAQ Page
+ */
+function renderFAQ(container) {
+  const faqItems = [1, 2, 3, 4, 5].map(i => ({
+    q: t(`faq_q${i}`),
+    a: t(`faq_a${i}`),
+  }));
+
+  container.innerHTML = `
+    <div class="info-page container fade-in">
+      <div class="info-page-header">
+        <h1>${t('faq_title')}</h1>
+        <p>${t('faq_subtitle')}</p>
+      </div>
+      <div class="faq-list">
+        ${faqItems.map((item, i) => `
+          <details class="faq-item" ${i === 0 ? 'open' : ''}>
+            <summary>${item.q}</summary>
+            <p>${item.a}</p>
+          </details>
+        `).join('')}
+      </div>
+      <div class="info-page-cta">
+        <p>${t('faq_cta')}</p>
+        <a href="https://t.me/jerseyworld2" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          <i class="fab fa-telegram-plane"></i> ${t('faq_cta_btn')}
+        </a>
+      </div>
+    </div>
+  `;
+}
+
+/**
+ * Terms Page
+ */
+function renderTerms(container) {
+  const sections = [1, 2, 3, 4, 5].map(i => ({
+    title: t(`terms_s${i}_title`),
+    body: t(`terms_s${i}_body`),
+  }));
+
+  container.innerHTML = `
+    <div class="info-page container fade-in">
+      <div class="info-page-header">
+        <h1>${t('terms_title')}</h1>
+        <p class="info-page-meta">${t('terms_updated')}</p>
+      </div>
+      <div class="terms-content">
+        ${sections.map(s => `
+          <div class="terms-section">
+            <h2>${s.title}</h2>
+            <p>${s.body}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+/**
+ * 404 Page
+ */
+function render404(container) {
+  container.innerHTML = `
+    <div class="not-found-page container fade-in">
+      <div class="not-found-code">404</div>
+      <h1>${t('not_found_title')}</h1>
+      <p>${t('not_found_desc')}</p>
+      <a href="#/shop" class="btn-primary">${t('not_found_btn')} <i class="fas fa-arrow-right"></i></a>
+    </div>
+  `;
+}
+
+/**
+ * JSON-LD structured data for SEO
+ */
+function updateJsonLd(path, queryParams) {
+  let script = document.getElementById('json-ld');
+  if (!script) {
+    script = document.createElement('script');
+    script.id = 'json-ld';
+    script.type = 'application/ld+json';
+    document.head.appendChild(script);
+  }
+
+  const base = {
+    '@context': 'https://schema.org',
+    '@type': 'Store',
+    name: 'Jersey World',
+    description: document.querySelector('meta[name="description"]')?.content || '',
+    url: window.location.href.split('#')[0],
+  };
+
+  if (path.startsWith('#/product/')) {
+    const productId = parseInt(path.replace('#/product/', ''), 10);
+    const product = globalProducts.find(p => p.id === productId);
+    if (product) {
+      script.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: getProductProp(product, 'name'),
+        description: getProductProp(product, 'description'),
+        image: product.image,
+        offers: {
+          '@type': 'Offer',
+          price: parsePrice(product.price),
+          priceCurrency: 'USD',
+          availability: 'https://schema.org/InStock',
+        },
+      });
+      return;
+    }
+  }
+
+  script.textContent = JSON.stringify(base);
 }
